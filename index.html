@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Analytics & Power BI Portfolio</title>
+    <style>
+        :root {
+            --primary-color: #0f2027;
+            --secondary-color: #203a43;
+            --accent-color: #f2c94c;
+            --text-main: #333333;
+            --text-light: #ffffff;
+            --bg-light: #f4f7f6;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* Navbar */
+        nav {
+            background-color: var(--primary-color);
+            color: var(--text-light);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav h1 {
+            font-size: 1.5rem;
+            color: var(--accent-color);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--accent-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            color: var(--text-light);
+            padding: 6rem 5%;
+            text-align: center;
+        }
+
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero h2 span {
+            color: var(--accent-color);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 2rem auto;
+            color: #d1d5db;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: var(--primary-color);
+            padding: 0.8rem 2rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: transform 0.3s, background-color 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #ffd659;
+            transform: translateY(-2px);
+        }
+
+        /* Section Setup */
+        section {
+            padding: 5rem 5%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 3rem;
+            color: var(--primary-color);
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background-color: var(--accent-color);
+            margin: 10px auto 0;
+        }
+
+        /* Skills */
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.5rem;
+        }
+
+        .skill-tag {
+            background-color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            font-weight: 600;
+            color: var(--secondary-color);
+            border: 1px solid #e5e7eb;
+        }
+
+        /* Projects */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .project-img-placeholder {
+            height: 200px;
+            background-color: #cbd5e1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #64748b;
+            font-weight: bold;
+            font-size: 1.2rem;
+            border-bottom: 4px solid var(--accent-color);
+        }
+
+        .project-content {
+            padding: 1.5rem;
+        }
+
+        .project-title {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+        }
+
+        .project-desc {
+            font-size: 0.95rem;
+            color: #4b5563;
+            margin-bottom: 1rem;
+        }
+
+        .tech-stack {
+            font-size: 0.85rem;
+            color: #6b7280;
+            font-weight: 600;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary-color);
+            color: var(--text-light);
+            text-align: center;
+            padding: 2rem 5%;
+        }
+
+        footer a {
+            color: var(--accent-color);
+            text-decoration: none;
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                display: none; /* Simplify for mobile in this basic version */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <h1>Data Portfolio</h1>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <header id="home" class="hero">
+        <h2>Translating <span>Millions of Data Rows</span> Into Business Decisions</h2>
+        <p>I am a Data Analyst focused on building end-to-end analytical solutions. From cleaning large-scale data using Python to designing interactive dashboards in Power BI for enterprise reporting automation.</p>
+        <a href="#projects" class="btn">View My Projects</a>
+    </header>
+
+    <section id="skills">
+        <h2 class="section-title">Technical Skills</h2>
+        <div class="skills-container">
+            <div class="skill-tag">Power BI</div>
+            <div class="skill-tag">Data Modeling</div>
+            <div class="skill-tag">Python</div>
+            <div class="skill-tag">SQL Database</div>
+            <div class="skill-tag">Data Cleansing & Automation</div>
+            <div class="skill-tag">Machine Learning</div>
+            <div class="skill-tag">Advanced Excel</div>
+        </div>
+    </section>
+
+    <section id="projects" style="background-color: #e2e8f0;">
+        <h2 class="section-title">Featured Projects</h2>
+        <div class="projects-grid">
+            
+            <!-- Project 1 -->
+            <div class="project-card">
+                <div class="project-img-placeholder">
+                    <img src="powerbi.png" alt="Credit Portfolio Dashboard" style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <div class="project-content">
+                    <h3 class="project-title">Credit Portfolio & Performance Dashboard</h3>
+                    <p class="project-desc">Designed the first Power BI dashboard for the enterprise division to automate the visualization of micro and consumer credit portfolios. Eliminated manual reporting processes and provided real-time insights for top-level management.</p>
+                    <p class="tech-stack">Tech Stack: Power BI, DAX, Power Query</p>
+                </div>
+            </div>
+
+            <!-- Project 2 -->
+            <div class="project-card">
+                <div class="project-img-placeholder">
+                    <img src="python.png" alt="Credit Portfolio Dashboard" style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <div class="project-content">
+                    <h3 class="project-title">Field Collector Data Pipeline Automation</h3>
+                    <p class="project-desc">Developed Python scripts to clean, merge, and structure millions of rows of financial datasets (Register Field Collector). This clean data is then connected to Power BI to monitor the daily performance of field agents.</p>
+                    <p class="tech-stack">Tech Stack: Python (Pandas), Excel, Power BI</p>
+                </div>
+            </div>
+
+            <!-- Project 3 -->
+            <div class="project-card">
+                <div class="project-img-placeholder">
+                    <img src="powerbii.png" alt="Credit Portfolio Dashboard" style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <div class="project-content">
+                    <h3 class="project-title">Credit Recovery Dashboard</h3>
+                    <p class="project-desc">Designed the first Power BI dashboard for the enterprise division to automate the visualization of micro and consumer credit portfolios. Eliminated manual reporting processes and provided real-time insights for top-level management.</p>
+                    <p class="tech-stack">Tech Stack: Power BI, DAX, Power Query</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="contact" style="text-align: center;">
+        <h2 class="section-title">Let's Work Together</h2>
+        <p style="margin-bottom: 2rem; max-width: 600px; margin-left: auto; margin-right: auto; color: #4b5563;">
+            Do you need help structuring your company's data or want to build an interactive dashboard that simplifies decision-making? Let's discuss your requirements.
+        </p>
+        <a href="mailto:qaisha2004@gmail.com" class="btn">Contact Me via Email</a>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Data Analytics Portfolio. Built to transform data into action.</p>
+        <p style="margin-top: 10px; font-size: 0.9rem;">Find me on <a href="https://www.linkedin.com/in/qaisha-fadhil-ahmad-789928392">LinkedIn</a>
+    </footer>
+
+</body>
+</html>
